@@ -1,4 +1,11 @@
-const brands = ["Karité Lab", "Cotonou Wax", "Abomey Art", "Songhaï", "Ouidah Spices", "Kpalimé"];
+const brands = [
+  { name: "Gounou", image: "/assets/gounou.png" },
+  { name: "Vlisco", image: "/assets/vlisco.jpg" },
+  { name: "Uniwax", image: "/assets/uniwax.jpg" },
+  { name: "Songhaï", image: "/assets/epices_cafe.jpg" },
+  { name: "Ouidah Spices", image: "/assets/Ouidah_Spices.jpg" },
+  { name: "Kpalimé", image: "/assets/Kpalime.jpg" },
+];
 
 export function Brands() {
   return (
@@ -15,9 +22,13 @@ export function Brands() {
           </div>
           <div className="grid grid-cols-3 gap-3">
             {brands.map((b) => (
-              <div key={b} className="flex aspect-square flex-col items-center justify-center rounded-2xl bg-background p-3 text-center">
-                <div className="benin-flag mb-2 h-8 w-12 rounded-sm" />
-                <span className="text-xs font-semibold">{b}</span>
+              <div key={b.name} className="flex aspect-square flex-col items-center justify-center overflow-hidden rounded-2xl bg-background">
+                <div className="relative h-full w-full overflow-hidden">
+                  <img src={b.image} alt={b.name} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+                  <div className="absolute bottom-0 inset-x-0 bg-foreground/60 py-1 text-center">
+                    <span className="text-xs font-semibold text-background">{b.name}</span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>

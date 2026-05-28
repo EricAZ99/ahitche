@@ -28,7 +28,10 @@ export function Bestsellers() {
   return (
     <section className="bg-surface-soft pb-20">
       <div className="mx-auto max-w-7xl px-6">
-        <h3 className="mb-6 text-lg font-semibold">Découvrez nos meilleures ventes</h3>
+        <div className="mb-6 flex items-center justify-between">
+          <h3 className="text-lg font-semibold">Découvrez nos meilleures ventes</h3>
+          <a href="#" className="text-sm font-medium text-[color:var(--benin-green)] hover:underline">Voir plus</a>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {bestsellers.map((product) => (
             <article key={product.name} className="rounded-2xl border border-border bg-card p-4">

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuiviRouteImport } from './routes/suivi'
 import { Route as ProfilRouteImport } from './routes/profil'
 import { Route as PanierRouteImport } from './routes/panier'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as HistoriqueRouteImport } from './routes/historique'
 import { Route as ConnexionRouteImport } from './routes/connexion'
@@ -35,6 +36,11 @@ const ProfilRoute = ProfilRouteImport.update({
 const PanierRoute = PanierRouteImport.update({
   id: '/panier',
   path: '/panier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InscriptionRoute = InscriptionRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/connexion': typeof ConnexionRoute
   '/historique': typeof HistoriqueRoute
   '/inscription': typeof InscriptionRoute
+  '/marketplace': typeof MarketplaceRoute
   '/panier': typeof PanierRoute
   '/profil': typeof ProfilRoute
   '/suivi': typeof SuiviRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/connexion': typeof ConnexionRoute
   '/historique': typeof HistoriqueRoute
   '/inscription': typeof InscriptionRoute
+  '/marketplace': typeof MarketplaceRoute
   '/panier': typeof PanierRoute
   '/profil': typeof ProfilRoute
   '/suivi': typeof SuiviRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/connexion': typeof ConnexionRoute
   '/historique': typeof HistoriqueRoute
   '/inscription': typeof InscriptionRoute
+  '/marketplace': typeof MarketplaceRoute
   '/panier': typeof PanierRoute
   '/profil': typeof ProfilRoute
   '/suivi': typeof SuiviRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/historique'
     | '/inscription'
+    | '/marketplace'
     | '/panier'
     | '/profil'
     | '/suivi'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/historique'
     | '/inscription'
+    | '/marketplace'
     | '/panier'
     | '/profil'
     | '/suivi'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/historique'
     | '/inscription'
+    | '/marketplace'
     | '/panier'
     | '/profil'
     | '/suivi'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   ConnexionRoute: typeof ConnexionRoute
   HistoriqueRoute: typeof HistoriqueRoute
   InscriptionRoute: typeof InscriptionRoute
+  MarketplaceRoute: typeof MarketplaceRoute
   PanierRoute: typeof PanierRoute
   ProfilRoute: typeof ProfilRoute
   SuiviRoute: typeof SuiviRoute
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/panier'
       fullPath: '/panier'
       preLoaderRoute: typeof PanierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inscription': {
@@ -281,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConnexionRoute: ConnexionRoute,
   HistoriqueRoute: HistoriqueRoute,
   InscriptionRoute: InscriptionRoute,
+  MarketplaceRoute: MarketplaceRoute,
   PanierRoute: PanierRoute,
   ProfilRoute: ProfilRoute,
   SuiviRoute: SuiviRoute,

@@ -85,10 +85,14 @@ export function ProfileMenu() {
                     Historique
                   </Link>
                   
-                  <button className="flex w-full items-center gap-3 px-4 py-2 text-sm text-foreground hover:bg-secondary transition-colors">
+                  <Link
+                    to="/profil"
+                    onClick={() => setIsOpen(false)}
+                    className="flex w-full items-center gap-3 px-4 py-2 text-sm text-foreground hover:bg-secondary transition-colors"
+                  >
                     <Settings className="h-4 w-4" />
                     Paramètres
-                  </button>
+                  </Link>
                   
                   <div className="border-t border-border my-1" />
                   

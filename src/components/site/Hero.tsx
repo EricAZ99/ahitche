@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 export function Hero() {
   return (
     <section className="mx-auto max-w-7xl px-6 pt-6">
@@ -20,12 +22,12 @@ export function Hero() {
               Artisanat, textile, agroalimentaire, cosmétique : découvrez plus de 250 vendeurs vérifiés et faites-vous livrer partout, en toute sécurité.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button className="rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground hover:bg-background/90">
+              <Link to="/marketplace" className="rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground hover:bg-background/90">
                 Découvrir la marketplace
-              </button>
-              <button className="rounded-full border border-background/30 px-6 py-3 text-sm font-semibold hover:bg-background/10">
+              </Link>
+              <Link to="/vendeur/inscription" className="rounded-full border border-background/30 px-6 py-3 text-sm font-semibold hover:bg-background/10">
                 Devenir vendeur
-              </button>
+              </Link>
             </div>
           </div>
           <div className="relative hidden md:block">
