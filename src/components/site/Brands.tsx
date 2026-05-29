@@ -16,13 +16,13 @@ export function Brands() {
           <div className="aspect-[4/3] overflow-hidden rounded-2xl flex justify-center items-center bg-[color:var(--benin-red)]">
             <img src="/assets/logo.png" alt="Marché de Dantokpa, Cotonou" className="h-1/3 w-full object-cover" />
           </div>
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
             {brands.map((b) => (
               <div key={b.name} className="flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl bg-background">
                 <div className="relative h-full w-full overflow-hidden">
                   <img src={b.image} alt={b.name} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
-                  <div className="absolute bottom-0 inset-x-0 bg-foreground/60 py-1 text-center">
-                    <span className="text-[10px] font-semibold text-background sm:text-xs">{b.name}</span>
+                  <div className="absolute bottom-0 inset-x-0 bg-foreground/60 py-3 md:py-1 text-center">
+                    <span className="text-[15px] font-semibold text-background sm:text-xs">{b.name}</span>
                   </div>
                 </div>
               </div>

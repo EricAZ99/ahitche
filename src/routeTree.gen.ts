@@ -21,6 +21,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as VendeurInscriptionRouteImport } from './routes/vendeur/inscription'
 import { Route as VendeurDashboardRouteImport } from './routes/vendeur/dashboard'
 import { Route as VendeurConnexionRouteImport } from './routes/vendeur/connexion'
+import { Route as ProduitSlugRouteImport } from './routes/produit.$slug'
 import { Route as CategorieSlugRouteImport } from './routes/categorie.$slug'
 
 const SuiviRoute = SuiviRouteImport.update({
@@ -83,6 +84,11 @@ const VendeurConnexionRoute = VendeurConnexionRouteImport.update({
   path: '/vendeur/connexion',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProduitSlugRoute = ProduitSlugRouteImport.update({
+  id: '/produit/$slug',
+  path: '/produit/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategorieSlugRoute = CategorieSlugRouteImport.update({
   id: '/categorie/$slug',
   path: '/categorie/$slug',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/profil': typeof ProfilRoute
   '/suivi': typeof SuiviRoute
   '/categorie/$slug': typeof CategorieSlugRoute
+  '/produit/$slug': typeof ProduitSlugRoute
   '/vendeur/connexion': typeof VendeurConnexionRoute
   '/vendeur/dashboard': typeof VendeurDashboardRoute
   '/vendeur/inscription': typeof VendeurInscriptionRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/profil': typeof ProfilRoute
   '/suivi': typeof SuiviRoute
   '/categorie/$slug': typeof CategorieSlugRoute
+  '/produit/$slug': typeof ProduitSlugRoute
   '/vendeur/connexion': typeof VendeurConnexionRoute
   '/vendeur/dashboard': typeof VendeurDashboardRoute
   '/vendeur/inscription': typeof VendeurInscriptionRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/profil': typeof ProfilRoute
   '/suivi': typeof SuiviRoute
   '/categorie/$slug': typeof CategorieSlugRoute
+  '/produit/$slug': typeof ProduitSlugRoute
   '/vendeur/connexion': typeof VendeurConnexionRoute
   '/vendeur/dashboard': typeof VendeurDashboardRoute
   '/vendeur/inscription': typeof VendeurInscriptionRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/suivi'
     | '/categorie/$slug'
+    | '/produit/$slug'
     | '/vendeur/connexion'
     | '/vendeur/dashboard'
     | '/vendeur/inscription'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/suivi'
     | '/categorie/$slug'
+    | '/produit/$slug'
     | '/vendeur/connexion'
     | '/vendeur/dashboard'
     | '/vendeur/inscription'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/suivi'
     | '/categorie/$slug'
+    | '/produit/$slug'
     | '/vendeur/connexion'
     | '/vendeur/dashboard'
     | '/vendeur/inscription'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   ProfilRoute: typeof ProfilRoute
   SuiviRoute: typeof SuiviRoute
   CategorieSlugRoute: typeof CategorieSlugRoute
+  ProduitSlugRoute: typeof ProduitSlugRoute
   VendeurConnexionRoute: typeof VendeurConnexionRoute
   VendeurDashboardRoute: typeof VendeurDashboardRoute
   VendeurInscriptionRoute: typeof VendeurInscriptionRoute
@@ -285,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendeurConnexionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/produit/$slug': {
+      id: '/produit/$slug'
+      path: '/produit/$slug'
+      fullPath: '/produit/$slug'
+      preLoaderRoute: typeof ProduitSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categorie/$slug': {
       id: '/categorie/$slug'
       path: '/categorie/$slug'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfilRoute: ProfilRoute,
   SuiviRoute: SuiviRoute,
   CategorieSlugRoute: CategorieSlugRoute,
+  ProduitSlugRoute: ProduitSlugRoute,
   VendeurConnexionRoute: VendeurConnexionRoute,
   VendeurDashboardRoute: VendeurDashboardRoute,
   VendeurInscriptionRoute: VendeurInscriptionRoute,
@@ -313,13 +334,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

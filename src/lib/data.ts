@@ -1,5 +1,6 @@
 export type Product = {
   name: string;
+  slug: string;
   desc: string;
   price: number;
   was: number;
@@ -12,6 +13,7 @@ export type Product = {
 export const products: Product[] = [
   {
     name: "Pagne Wax Premium 6 yards",
+    slug: "pagne-wax-premium-6-yards",
     desc: "Coton 100% • Tissé à Cotonou • Motif Akwaba",
     price: 7500,
     was: 9000,
@@ -22,6 +24,7 @@ export const products: Product[] = [
   },
   {
     name: "Kluiklui",
+    slug: "kluiklui",
     desc: "Nourriture • 40 unités",
     price: 800,
     was: 1000,
@@ -32,6 +35,7 @@ export const products: Product[] = [
   },
   {
     name: "Chaussures et pagnes",
+    slug: "chaussures-et-pagnes",
     desc: "Coton 100% • Tissé à Cotonou",
     price: 10000,
     was: 15000,
@@ -42,6 +46,7 @@ export const products: Product[] = [
   },
   {
     name: "Beurre de karité 1kg",
+    slug: "beurre-de-karite-1kg",
     desc: "Brut • Natitingou • Pot verre",
     price: 1200,
     was: 1400,
@@ -52,6 +57,7 @@ export const products: Product[] = [
   },
   {
     name: "Statuette Bochio sculptée",
+    slug: "statuette-bochio-sculptee",
     desc: "Bois d'iroko • Artisan d'Abomey • Pièce unique",
     price: 20000,
     was: 30000,
@@ -62,6 +68,7 @@ export const products: Product[] = [
   },
   {
     name: "Masque Guèlèdè",
+    slug: "masque-guelede",
     desc: "Bois sculpté • Kétou • Pièce unique",
     price: 14500,
     was: 17000,
@@ -72,6 +79,7 @@ export const products: Product[] = [
   },
   {
     name: "Café d'Agonlin moulu 250g",
+    slug: "cafe-agonlin-moulu-250g",
     desc: "Arabica • Torréfaction artisanale • DLC 12/2026",
     price: 900,
     was: 1200,
@@ -82,6 +90,7 @@ export const products: Product[] = [
   },
   {
     name: "Ananas",
+    slug: "ananas",
     desc: "Allada • Bio • Carton de 6 • DLC 02/26",
     price: 300,
     was: 400,
@@ -92,7 +101,8 @@ export const products: Product[] = [
   },
   {
     name: "Boucles d'oreilles",
-    desc: "Allada • Bio • Carton de 6 • DLC 02/26",
+    slug: "boucles-doreilles",
+    desc: "Bijoux artisanaux • Cotonou",
     price: 1800,
     was: 2000,
     stock: 40,
@@ -102,7 +112,8 @@ export const products: Product[] = [
   },
   {
     name: "Bonnet",
-    desc: "•",
+    slug: "bonnet",
+    desc: "Laine • Fait main • Taille unique",
     price: 1200,
     was: 1500,
     stock: 40,
@@ -112,7 +123,8 @@ export const products: Product[] = [
   },
   {
     name: "Lumière",
-    desc: "•",
+    slug: "lumiere",
+    desc: "Décoration lumineuse artisanale",
     price: 28000,
     was: 35000,
     stock: 40,
@@ -122,7 +134,8 @@ export const products: Product[] = [
   },
   {
     name: "Déco",
-    desc: "•",
+    slug: "deco",
+    desc: "Décoration africaine • Fait main",
     price: 40000,
     was: 60000,
     stock: 40,
