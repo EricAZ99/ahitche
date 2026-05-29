@@ -1,12 +1,12 @@
 const cats = [
-  { name: "Bons plans", image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=600&q=80" },
+  { name: "Bons plans", image: "/assets/bon_plan1.jpg" },
   { name: "Tissus & Wax", image: "/assets/pagne.jpg" },
   { name: "Sculptures", image: "/assets/Statuette_Bochio_sculptée.jpg" },
-  { name: "Bijoux", image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" },
+  { name: "Bijoux", image: "/assets/bijoux.jpg" },
   { name: "Épices & Café", image: "/assets/epices_cafe.jpg" },
   { name: "Beurre de karité", image: "/assets/beurre_de_karite.jpg" },
   { name: "Paniers & Vannerie", image: "/assets/panier_vanniers.jpg" },
-  { name: "Décoration", image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80" },
+  { name: "Décoration", image: "/assets/decoration.jpg" },
 ];
 
 export function Categories() {

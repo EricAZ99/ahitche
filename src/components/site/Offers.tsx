@@ -13,7 +13,7 @@ const products = [
     was: 48,
     stock: 23,
     rating: "4,8/5 (220)",
-    image: "/assets/pagne.jpg",
+    image: "/assets/pagne_1.jpg",
   },
   {
     name: "Beurre de karité brut 500g",
