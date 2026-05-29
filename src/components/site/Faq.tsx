@@ -11,19 +11,19 @@ const faqs = [
 export function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="mx-auto max-w-3xl px-6 py-20 text-center">
-      <h3 className="font-display text-3xl md:text-4xl">Les 4 questions qu'on nous pose le plus souvent.</h3>
-      <div className="mt-10 divide-y divide-border text-left">
+    <section className="mx-auto max-w-3xl px-4 py-12 text-center sm:px-6 sm:py-20">
+      <h3 className="font-display text-2xl sm:text-3xl md:text-4xl">Les 4 questions qu'on nous pose le plus souvent.</h3>
+      <div className="mt-8 divide-y divide-border text-left sm:mt-10">
         {faqs.map((f, i) => {
           const isOpen = open === i;
           return (
             <button
               key={f.q}
               onClick={() => setOpen(isOpen ? -1 : i)}
-              className="flex w-full flex-col py-5 text-left"
+              className="flex w-full flex-col py-4 text-left sm:py-5"
             >
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-semibold">{f.q}</span>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-semibold sm:text-base">{f.q}</span>
                 <ChevronDown className={`h-5 w-5 shrink-0 transition ${isOpen ? "rotate-180" : ""}`} />
               </div>
               {isOpen && <p className="mt-3 text-sm text-muted-foreground">{f.a}</p>}

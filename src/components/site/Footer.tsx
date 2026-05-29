@@ -9,14 +9,10 @@ const cols = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-6">
-        <div className="md:col-span-1">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-14 grid-cols-2 md:grid-cols-6">
+        <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2">
-            <img 
-              src="/assets/logo-removebg-preview.png" 
-              alt="Ahì Tché" 
-              className="h-6 w-auto"
-            />
+            <img src="/assets/logo-removebg-preview.png" alt="Ahì Tché" className="h-6 w-auto" />
           </div>
           <p className="mt-3 text-sm text-muted-foreground">La marketplace qui valorise le savoir-faire béninois.</p>
         </div>
@@ -32,9 +28,9 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-muted-foreground sm:px-6 sm:py-5 md:flex-row md:items-center md:justify-between">
           <span>© 2026 Ahì Tché — Cotonou, Bénin 🇧🇯</span>
-          <span>MTN MoMo · Moov · Orange Money · Visa · Mastercard · PayPal</span>
+          <span className="leading-relaxed">MTN MoMo · Moov · Orange Money · Visa · Mastercard · PayPal</span>
         </div>
       </div>
     </footer>

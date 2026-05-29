@@ -35,28 +35,28 @@ export function Hero() {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pt-6">
+    <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
       <div className="relative overflow-hidden rounded-3xl bg-foreground text-background">
         <div ref={emblaRef} className="overflow-hidden">
           <div className="flex">
             {slides.map((slide, i) => (
               <div key={i} className="min-w-0 flex-[0_0_100%]">
                 {/* <img src={slide.bg} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-20" /> */}
-                <div className="relative grid gap-8 p-10 md:grid-cols-2 md:p-16">
+                <div className="relative grid gap-6 p-6 sm:p-10 md:grid-cols-2 md:p-16">
                   <div className="rise">
-                    <div className="flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-background/70">
+                    <div className="flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-background/70 sm:text-sm">
                       <span className="benin-flag inline-block h-4 w-6 rounded-sm" />
                       {slide.tag}
                     </div>
-                    <h1 className="font-display mt-6 text-5xl leading-[1.05] md:text-7xl">
+                    <h1 className="font-display mt-4 text-3xl leading-[1.05] sm:text-5xl md:mt-6 md:text-7xl">
                       {slide.title}
                     </h1>
-                    <p className="mt-5 max-w-md text-background/75">{slide.desc}</p>
-                    <div className="mt-8 flex flex-wrap gap-3">
-                      <Link to={slide.cta.to} className="rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground hover:bg-background/90">
+                    <p className="mt-3 max-w-md text-sm text-background/75 sm:mt-5 sm:text-base">{slide.desc}</p>
+                    <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
+                      <Link to={slide.cta.to} className="rounded-full bg-background px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-background/90 sm:px-6 sm:py-3">
                         {slide.cta.label}
                       </Link>
-                      <Link to="/vendeur/inscription" className="rounded-full border border-background/30 px-6 py-3 text-sm font-semibold hover:bg-background/10">
+                      <Link to="/vendeur/inscription" className="rounded-full border border-background/30 px-5 py-2.5 text-sm font-semibold hover:bg-background/10 sm:px-6 sm:py-3">
                         Devenir vendeur
                       </Link>
                     </div>
@@ -65,7 +65,7 @@ export function Hero() {
                     <img
                       src={slide.img}
                       alt={slide.tag}
-                      className="h-[420px] w-full rounded-2xl object-cover shadow-2xl"
+                      className="h-[380px] w-full rounded-2xl object-cover shadow-2xl lg:h-[420px]"
                     />
                   </div>
                 </div>
@@ -77,17 +77,17 @@ export function Hero() {
         {/* Controls */}
         <button
           onClick={scrollPrev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-background/10 p-2 backdrop-blur hover:bg-background/20"
+          className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-background/10 p-2 backdrop-blur hover:bg-background/20 sm:left-4"
           aria-label="Précédent"
         >
-          <ChevronLeft className="h-5 w-5" />
+          <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
         <button
           onClick={scrollNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-background/10 p-2 backdrop-blur hover:bg-background/20"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-background/10 p-2 backdrop-blur hover:bg-background/20 sm:right-4"
           aria-label="Suivant"
         >
-          <ChevronRight className="h-5 w-5" />
+          <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
       </div>
     </section>
