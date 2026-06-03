@@ -22,6 +22,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Marketplace multi-vendeurs dédiée aux produits béninois." },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/assets/logo-removebg-preview.png" },
+      { rel: "apple-touch-icon", href: "/assets/logo-removebg-preview.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" },

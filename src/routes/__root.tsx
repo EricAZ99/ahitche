@@ -60,6 +60,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
+  head: () => ({
+    links: [
+      { rel: "icon", type: "image/png", href: "/assets/logo-removebg-preview.png" },
+      { rel: "apple-touch-icon", href: "/assets/logo-removebg-preview.png" },
+    ],
+  }),
 });
 
 function RootComponent() {
