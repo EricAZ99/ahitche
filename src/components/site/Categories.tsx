@@ -13,7 +13,7 @@ export function Categories() {
   return (
     <section className="mx-auto max-w-7xl px-6 pb-16">
       <h3 className="mb-6 text-lg font-semibold">Nos meilleures ventes</h3>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cats.map((c) => (
           <button
             key={c.name}
